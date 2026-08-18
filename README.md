@@ -1,81 +1,81 @@
-# Hi, I'm Kaixuan Wang 👋
+# 你好，我是王凯旋 👋
 
-**LLM Agent Developer · Browser Agent Reliability & Evaluation**
+**LLM Agent 开发 · Browser Agent 可靠性与评测**
 
-Software Engineering undergraduate at Zhengzhou University of Light Industry. I focus on building LLM agents that can **plan, use tools, verify progress, recover from failures, and learn from experience**.
+郑州轻工业大学软件工程专业本科生，主要关注能够进行**任务规划、工具调用、进度验证、失败恢复和经验学习**的 LLM Agent。
 
-I care about a practical question:
+我重点研究一个实际问题：
 
-> How do we know an Agent actually completed the user's goal instead of merely stopping?
+> 如何证明 Agent 真正完成了用户目标，而不是仅仅停止了运行？
 
-## 🔭 What I'm working on
+## 🔭 当前项目
 
-### AgentV4 — Evidence-driven Browser Agent Runtime & Evaluation
+### AgentV4：证据驱动的 Browser Agent Runtime 与评测系统
 
-An independent engineering prototype inspired by Browser Agent evaluation problems observed during an AI research internship: premature termination, repeated actions, goal drift, empty final answers, noisy context, and harmful experience transfer.
+这是一个独立完成的工程原型。项目来源于 AI 研究实习期间观察到的 Browser Agent 评测问题，包括：过早终止、动作循环、目标漂移、最终回答为空、上下文冗余和经验负迁移。
 
 ```text
-Task Contract
-     ↓
-Plan → Act → Verify → Recover / Replan
-  ↑                       ↓
-  └──── Experience Memory ┘
+任务契约
+   ↓
+规划 → 执行 → 验证 → 恢复 / 重规划
+ ↑                         ↓
+ └─────── 经验记忆 ────────┘
               ↓
-   Trajectory + Evaluation Evidence
+        轨迹与评测证据
 ```
 
-Key components:
+主要模块：
 
-- **Structured Planning** — plan steps, success criteria, evidence references, and bounded replanning.
-- **Tool Calling** — schema-validated browser tools, semantic element references, and action-result verification.
-- **Progress Verification** — separates process completion, browser-action completion, and user-goal completion.
-- **Recovery** — bounded handling for loops, unchanged pages, browser crashes, access blocks, and incomplete finalization.
-- **Experience Memory** — lifecycle-gated retrieval with validation, promotion, deprecation, quarantine, and usage auditing.
-- **Agent Evaluation** — deterministic tasks, paired A/B testing, failure taxonomy, trajectory replay, McNemar tests, and bootstrap confidence intervals.
+- **结构化规划（Planning）**：维护计划步骤、成功条件、证据引用和有限重规划。
+- **工具调用（Tool Calling）**：使用参数约束、语义元素定位和动作结果验证。
+- **进度验证（Verification）**：区分进程结束、浏览器动作完成和用户目标完成。
+- **失败恢复（Recovery）**：处理循环、页面无变化、浏览器崩溃、访问阻断和最终回答缺失。
+- **经验记忆（Memory）**：实现候选、验证、晋升、降权、过期和隔离等生命周期门控。
+- **Agent 评测（Evaluation）**：确定性任务、配对 A/B、失败类型分析、轨迹回放、McNemar 检验和 Bootstrap 置信区间。
 
-> Public clean-room reference implementation: **[browser-agent-runtime-lite](https://github.com/wkaixuan677-arch/browser-agent-runtime-lite)**. It contains no company code, internal data, credentials, or private trajectories.
+> 已公开 clean-room 参考实现：**[browser-agent-runtime-lite](https://github.com/wkaixuan677-arch/browser-agent-runtime-lite)**。仓库不包含公司代码、内部数据、凭据或私有轨迹。
 
-## 📊 Verified results
+## 📊 已验证结果
 
-All numbers below come from controlled, paired evaluations. I keep negative findings visible instead of presenting only favorable outcomes.
+以下数据均来自受控配对实验。我会保留负面实验结果，不只展示有利数据。
 
-| Evaluation | Scope | Result |
+| 实验 | 范围 | 结果 |
 | --- | --- | --- |
-| System-level A/B | 36 deterministic tasks × 3 paired runs = **216 executions** | Success **75.00% → 98.15%** (+23.15 pp); total tokens **−30.48%**; McNemar **p = 0.0078** |
-| Memory held-out evaluation | 30 unseen tasks × 3 paired runs = **180 executions** | Success **98.89% → 97.78%**, **p = 1.0**; steps **−4.92%**, tokens **−3.28%**; exposed 2 negative transfers |
-| Multi-agent hard-task pilot | 2 hard tasks, 3 repeats per task and condition | Single Agent **0/2 → Multi-Agent 2/2**; promising but explicitly a small-sample result |
+| 系统级 A/B | 36 条确定性任务 × 3 轮配对，共 **216 次执行** | 成功率 **75.00% → 98.15%**（+23.15 pp）；总 Token **减少 30.48%**；McNemar **p = 0.0078** |
+| Memory 未见任务实验 | 30 条未见任务 × 3 轮配对，共 **180 次执行** | 成功率 **98.89% → 97.78%**，**p = 1.0**；步数减少 **4.92%**，Token 减少 **3.28%**；发现 2 次负迁移 |
+| Multi-Agent 困难任务试验 | 2 条 Hard 任务，每条任务和条件重复 3 次 | Single Agent **0/2 → Multi-Agent 2/2**；属于小样本探索结果，不做过度外推 |
 
-The Memory experiment did **not** demonstrate a significant success-rate improvement. Its main engineering value was identifying negative transfer and motivating stricter retrieval and finalization gates.
+Memory 实验没有证明成功率得到显著提升。它的主要工程价值是暴露经验负迁移，并推动更严格的检索、晋升和终止门控。
 
-## 🚧 Current progress
+## 🚧 当前进展
 
-- Running the complete **12-task Hard suite**; results are pending and are not included in the claims above.
-- Published **[browser-agent-runtime-lite](https://github.com/wkaixuan677-arch/browser-agent-runtime-lite)** with deterministic local demos, bounded recovery, evidence-gated finalization, tests, and CI.
-- Extending evaluation from deterministic fixtures to reproducible real-web tasks.
-- Preparing independent human review for Judge calibration.
+- 正在运行完整的 **12 条 Hard 任务**，结果尚未完成，因此未计入上方结论；
+- 已发布 **[browser-agent-runtime-lite](https://github.com/wkaixuan677-arch/browser-agent-runtime-lite)**，提供确定性本地演示、证据门控、有限恢复、测试和 CI；
+- 正在把评测从本地确定性页面扩展到可重复的真实网页任务；
+- 正在准备独立人工复核，用于校准自动 Judge。
 
-## 🧰 Tech stack
+## 🧰 技术栈
 
-`TypeScript` · `Node.js` · `Playwright` · `React 18` · `Vite` · `Sharp` · `LLM Tool Calling` · `Multimodal Evidence` · `McNemar Test` · `Bootstrap CI`
+`TypeScript` · `Node.js` · `Playwright` · `React 18` · `Vite` · `Sharp` · `LLM Tool Calling` · `多模态证据` · `McNemar Test` · `Bootstrap CI`
 
-## 🧭 Engineering principles
+## 🧭 工程原则
 
-- **Evidence before claims** — every completion decision should point to observable evidence.
-- **Failures are first-class data** — infrastructure errors, Agent errors, and evaluation errors must be separated.
-- **Memory needs governance** — retrieved experience is not trusted until it is validated and monitored for harm.
-- **Reproducibility over demos** — fixed tasks, frozen configurations, paired runs, and auditable reports.
+- **先有证据，再下结论**：每个完成判断都应能指向可观察证据；
+- **把失败当作一等数据**：区分基础设施错误、Agent 错误和评测错误；
+- **Memory 必须受治理**：经验在完成验证并证明无害前不能被自动信任；
+- **可复现优先于演示效果**：固定任务、冻结配置、配对执行并保存可审计报告。
 
-## 📌 Public projects and roadmap
+## 📌 公开项目与路线图
 
-1. **[browser-agent-runtime-lite](https://github.com/wkaixuan677-arch/browser-agent-runtime-lite)** — clean-room plan–act–verify–recover runtime with deterministic local Playwright demos.
-2. **agent-eval-lab** — deterministic task set, trajectory evaluator, failure taxonomy, and paired A/B reports.
-3. **open-source-research-agent** — a compact real-world Agent for repository research and contribution planning.
+1. **[browser-agent-runtime-lite](https://github.com/wkaixuan677-arch/browser-agent-runtime-lite)**：clean-room 的 Plan–Act–Verify–Recover 最小运行时和 Playwright 本地演示；
+2. **agent-eval-lab**：计划公开确定性任务集、轨迹评测器、失败类型和配对 A/B 报告；
+3. **open-source-research-agent**：计划实现面向开源仓库调研和贡献规划的轻量 Agent。
 
-## 📫 Contact
+## 📫 联系方式
 
-- Email: [coolwkx@163.com](mailto:coolwkx@163.com)
-- GitHub: [@wkaixuan677-arch](https://github.com/wkaixuan677-arch)
+- 邮箱：[coolwkx@163.com](mailto:coolwkx@163.com)
+- GitHub：[@wkaixuan677-arch](https://github.com/wkaixuan677-arch)
 
 ---
 
-<sub>This profile describes an independently developed prototype. It does not claim production deployment or internal company adoption.</sub>
+<sub>本主页介绍的是个人独立开发原型，不宣称已在公司生产环境部署或被内部业务采用。</sub>
