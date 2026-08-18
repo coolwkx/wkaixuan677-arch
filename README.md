@@ -33,7 +33,7 @@ Key components:
 - **Experience Memory** — lifecycle-gated retrieval with validation, promotion, deprecation, quarantine, and usage auditing.
 - **Agent Evaluation** — deterministic tasks, paired A/B testing, failure taxonomy, trajectory replay, McNemar tests, and bootstrap confidence intervals.
 
-> The public, sanitized reproduction is being prepared. Company code, internal data, credentials, and private trajectories are not included.
+> Public clean-room reference implementation: **[browser-agent-runtime-lite](https://github.com/wkaixuan677-arch/browser-agent-runtime-lite)**. It contains no company code, internal data, credentials, or private trajectories.
 
 ## 📊 Verified results
 
@@ -50,7 +50,7 @@ The Memory experiment did **not** demonstrate a significant success-rate improve
 ## 🚧 Current progress
 
 - Running the complete **12-task Hard suite**; results are pending and are not included in the claims above.
-- Preparing a sanitized `browser-agent-runtime-lite` repository with a one-command local demo.
+- Published **[browser-agent-runtime-lite](https://github.com/wkaixuan677-arch/browser-agent-runtime-lite)** with deterministic local demos, bounded recovery, evidence-gated finalization, tests, and CI.
 - Extending evaluation from deterministic fixtures to reproducible real-web tasks.
 - Preparing independent human review for Judge calibration.
 
@@ -65,9 +65,9 @@ The Memory experiment did **not** demonstrate a significant success-rate improve
 - **Memory needs governance** — retrieved experience is not trusted until it is validated and monitored for harm.
 - **Reproducibility over demos** — fixed tasks, frozen configurations, paired runs, and auditable reports.
 
-## 📌 Planned public repositories
+## 📌 Public projects and roadmap
 
-1. **browser-agent-runtime-lite** — plan–act–verify–recover runtime with a local browser demo.
+1. **[browser-agent-runtime-lite](https://github.com/wkaixuan677-arch/browser-agent-runtime-lite)** — clean-room plan–act–verify–recover runtime with deterministic local Playwright demos.
 2. **agent-eval-lab** — deterministic task set, trajectory evaluator, failure taxonomy, and paired A/B reports.
 3. **open-source-research-agent** — a compact real-world Agent for repository research and contribution planning.
 
