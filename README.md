@@ -51,6 +51,7 @@ Memory 实验没有证明成功率得到显著提升。它的主要工程价值�
 
 - 正在运行完整的 **12 条 Hard 任务**，结果尚未完成，因此未计入上方结论；
 - 已发布 **[browser-agent-runtime-lite](https://github.com/wkaixuan677-arch/browser-agent-runtime-lite)**，提供确定性本地演示、证据门控、有限恢复、测试和 CI；
+- 已发布 **[agent-eval-lab](https://github.com/wkaixuan677-arch/agent-eval-lab)**，提供轨迹完整性检查、失败归因、配对 A/B 对比与 McNemar 检验；
 - 正在把评测从本地确定性页面扩展到可重复的真实网页任务；
 - 正在准备独立人工复核，用于校准自动 Judge。
 
@@ -68,7 +69,7 @@ Memory 实验没有证明成功率得到显著提升。它的主要工程价值�
 ## 📌 公开项目与路线图
 
 1. **[browser-agent-runtime-lite](https://github.com/wkaixuan677-arch/browser-agent-runtime-lite)**：clean-room 的 Plan–Act–Verify–Recover 最小运行时和 Playwright 本地演示；
-2. **agent-eval-lab**：计划公开确定性任务集、轨迹评测器、失败类型和配对 A/B 报告；
+2. **[agent-eval-lab](https://github.com/wkaixuan677-arch/agent-eval-lab)**：clean-room 的轨迹评测、证据式完成判定、失败类型与配对 A/B 报告工具；
 3. **open-source-research-agent**：计划实现面向开源仓库调研和贡献规划的轻量 Agent。
 
 ## 📫 联系方式
