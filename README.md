@@ -44,13 +44,15 @@
 | 系统级 A/B（3 轮汇总） | 36 条确定性任务 × 3 轮配对，共 **216 次执行** | 成功 **81/108 → 106/108**，即 **75.00% → 98.15%**（+23.15 pp）；总 Token **减少 30.48%** |
 | 系统级 A/B（首轮配对检验） | 同一实验的首轮 36 对任务 | **8** 个 fail→pass、**0** 个 pass→fail；exact McNemar **p = 0.0078**；任务级 Bootstrap 95% CI 为 **+11.11～+36.11 pp** |
 | Memory 未见任务实验 | 30 条未见任务 × 3 轮配对，共 **180 次执行** | 成功率 **98.89% → 97.78%**，**p = 1.0**；步数减少 **4.92%**，Token 减少 **3.28%**；发现 2 次负迁移 |
-| Multi-Agent 困难任务试验 | 2 条 Hard 任务，每条任务和条件重复 3 次 | Single Agent **0/2 → Multi-Agent 2/2**；属于小样本探索结果，不做过度外推 |
+| Multi-Agent 单目标 Hard 首轮 | 12 条配对任务，共 24 个条件级结果 | Single Agent **12/12**，Multi-Agent **10/12**；出现 2 个 `empty_final_answer` 回归 |
+| Multi-Agent 定向修复回归 | 对首轮失败的 `hard-02`、`hard-08` 复跑 | 修复后 Multi-Agent **2/2** 通过；这是定向验证，不替代完整 A/B 重跑 |
+| Multi-Agent 复合多步任务 | 6 条配对任务 | Single Agent **2/6 → Multi-Agent 6/6**；4 个 fail→pass、0 个 pass→fail |
 
 Memory 实验没有证明成功率得到显著提升。它的主要工程价值是暴露经验负迁移，并推动更严格的检索、晋升和终止门控。
 
 ## 🚧 当前进展（截至 2026-08-19）
 
-- 正在运行完整的 **12 条 Hard 任务**，结果尚未完成，因此未计入上方结论；
+- 完整 **12 条单目标 Hard** 首轮已经完成：Single Agent 12/12，Multi-Agent 10/12；两个失败项修复后定向回归 2/2 通过；
 - 已发布 **[browser-agent-runtime-lite](https://github.com/wkaixuan677-arch/browser-agent-runtime-lite)**，提供确定性本地演示、证据门控、有限恢复、测试和 CI；
 - 已发布 **[agent-eval-lab](https://github.com/wkaixuan677-arch/agent-eval-lab)**，提供轨迹完整性检查、失败归因、配对 A/B 对比与 McNemar 检验；
 - 已发布 **[open-source-research-agent](https://github.com/wkaixuan677-arch/open-source-research-agent)**，展示任务规划、工具调用、证据引用、审查与有界重规划；
