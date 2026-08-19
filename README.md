@@ -37,17 +37,18 @@
 
 ## 📊 已验证结果
 
-以下数据均来自受控配对实验。我会保留负面实验结果，不只展示有利数据。
+以下数据来自个人独立原型的受控配对实验。我会保留负面实验结果，不只展示有利数据；公开的 clean-room 仓库用于验证机制，不包含私有任务和原始轨迹。统计口径与限制见 [实验依据说明](EXPERIMENT_EVIDENCE.md)。
 
 | 实验 | 范围 | 结果 |
 | --- | --- | --- |
-| 系统级 A/B | 36 条确定性任务 × 3 轮配对，共 **216 次执行** | 成功率 **75.00% → 98.15%**（+23.15 pp）；总 Token **减少 30.48%**；McNemar **p = 0.0078** |
+| 系统级 A/B（3 轮汇总） | 36 条确定性任务 × 3 轮配对，共 **216 次执行** | 成功 **81/108 → 106/108**，即 **75.00% → 98.15%**（+23.15 pp）；总 Token **减少 30.48%** |
+| 系统级 A/B（首轮配对检验） | 同一实验的首轮 36 对任务 | **8** 个 fail→pass、**0** 个 pass→fail；exact McNemar **p = 0.0078**；任务级 Bootstrap 95% CI 为 **+11.11～+36.11 pp** |
 | Memory 未见任务实验 | 30 条未见任务 × 3 轮配对，共 **180 次执行** | 成功率 **98.89% → 97.78%**，**p = 1.0**；步数减少 **4.92%**，Token 减少 **3.28%**；发现 2 次负迁移 |
 | Multi-Agent 困难任务试验 | 2 条 Hard 任务，每条任务和条件重复 3 次 | Single Agent **0/2 → Multi-Agent 2/2**；属于小样本探索结果，不做过度外推 |
 
 Memory 实验没有证明成功率得到显著提升。它的主要工程价值是暴露经验负迁移，并推动更严格的检索、晋升和终止门控。
 
-## 🚧 当前进展
+## 🚧 当前进展（截至 2026-08-19）
 
 - 正在运行完整的 **12 条 Hard 任务**，结果尚未完成，因此未计入上方结论；
 - 已发布 **[browser-agent-runtime-lite](https://github.com/wkaixuan677-arch/browser-agent-runtime-lite)**，提供确定性本地演示、证据门控、有限恢复、测试和 CI；
@@ -58,7 +59,9 @@ Memory 实验没有证明成功率得到显著提升。它的主要工程价值�
 
 ## 🧰 技术栈
 
-`TypeScript` · `Node.js` · `Playwright` · `React 18` · `Vite` · `Sharp` · `LLM Tool Calling` · `多模态证据` · `McNemar Test` · `Bootstrap CI`
+公开仓库可直接验证：`TypeScript` · `Node.js` · `Playwright` · `结构化工具调用` · `轨迹证据` · `McNemar Test`
+
+个人完整原型还使用：`React 18` · `Vite` · `Sharp` · `LLM Tool Calling` · `多模态证据` · `Bootstrap CI`
 
 ## 🧭 工程原则
 
@@ -69,9 +72,11 @@ Memory 实验没有证明成功率得到显著提升。它的主要工程价值�
 
 ## 📌 公开项目与路线图
 
-1. **[browser-agent-runtime-lite](https://github.com/wkaixuan677-arch/browser-agent-runtime-lite)**：clean-room 的 Plan–Act–Verify–Recover 最小运行时和 Playwright 本地演示；
-2. **[agent-eval-lab](https://github.com/wkaixuan677-arch/agent-eval-lab)**：clean-room 的轨迹评测、证据式完成判定、失败类型与配对 A/B 报告工具；
-3. **[open-source-research-agent](https://github.com/wkaixuan677-arch/open-source-research-agent)**：面向开源项目调研的证据驱动 Agent，支持引用校验和失败后有界重规划。
+| 项目 | 能验证的核心能力 | 入口 |
+| --- | --- | --- |
+| **Browser Agent Runtime Lite** | Task Contract、Plan–Act–Verify–Recover、Memory 门控、跨域安全边界 | [代码](https://github.com/wkaixuan677-arch/browser-agent-runtime-lite) · [架构](https://github.com/wkaixuan677-arch/browser-agent-runtime-lite/blob/main/docs/ARCHITECTURE.md) · [Release](https://github.com/wkaixuan677-arch/browser-agent-runtime-lite/releases) |
+| **Agent Eval Lab** | 轨迹完整性、结构化证据绑定、严格配对 A/B、失败归因 | [代码](https://github.com/wkaixuan677-arch/agent-eval-lab) · [架构](https://github.com/wkaixuan677-arch/agent-eval-lab/blob/main/docs/ARCHITECTURE.md) · [Release](https://github.com/wkaixuan677-arch/agent-eval-lab/releases) |
+| **Open Source Research Agent** | 显式计划、只读工具、证据引用、Reviewer 与有限重规划 | [代码](https://github.com/wkaixuan677-arch/open-source-research-agent) · [架构](https://github.com/wkaixuan677-arch/open-source-research-agent/blob/main/docs/ARCHITECTURE.md) · [Release](https://github.com/wkaixuan677-arch/open-source-research-agent/releases) |
 
 ## 📫 联系方式
 
