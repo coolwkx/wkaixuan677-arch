@@ -80,9 +80,9 @@ Memory 实验没有证明成功率得到显著提升。它的主要工程价值�
 
 | 项目 | 能验证的核心能力 | 入口 |
 | --- | --- | --- |
-| **Browser Agent Runtime Lite** | Task Contract、Plan–Act–Verify–Recover、Memory 门控、跨域安全边界 | [代码](https://github.com/wkaixuan677-arch/browser-agent-runtime-lite) · [架构](https://github.com/wkaixuan677-arch/browser-agent-runtime-lite/blob/main/docs/ARCHITECTURE.md) · [Release](https://github.com/wkaixuan677-arch/browser-agent-runtime-lite/releases) |
-| **Agent Eval Lab** | 轨迹完整性、结构化证据绑定、严格配对 A/B、失败归因 | [代码](https://github.com/wkaixuan677-arch/agent-eval-lab) · [架构](https://github.com/wkaixuan677-arch/agent-eval-lab/blob/main/docs/ARCHITECTURE.md) · [Release](https://github.com/wkaixuan677-arch/agent-eval-lab/releases) |
-| **Open Source Research Agent** | 显式计划、只读工具、证据引用、Reviewer 与有限重规划 | [代码](https://github.com/wkaixuan677-arch/open-source-research-agent) · [架构](https://github.com/wkaixuan677-arch/open-source-research-agent/blob/main/docs/ARCHITECTURE.md) · [Release](https://github.com/wkaixuan677-arch/open-source-research-agent/releases) |
+| **Browser Agent Runtime Lite** | Task Contract、Plan–Act–Verify–Recover、Memory 门控、跨域安全边界 | [代码](https://github.com/wkaixuan677-arch/browser-agent-runtime-lite) · [架构](https://github.com/wkaixuan677-arch/browser-agent-runtime-lite/blob/main/docs/ARCHITECTURE.md) · [v0.3.0](https://github.com/wkaixuan677-arch/browser-agent-runtime-lite/releases/tag/v0.3.0) |
+| **Agent Eval Lab** | 轨迹完整性、结构化证据绑定、严格配对 A/B、失败归因 | [代码](https://github.com/wkaixuan677-arch/agent-eval-lab) · [架构](https://github.com/wkaixuan677-arch/agent-eval-lab/blob/main/docs/ARCHITECTURE.md) · [v0.3.0](https://github.com/wkaixuan677-arch/agent-eval-lab/releases/tag/v0.3.0) |
+| **Open Source Research Agent** | 显式计划、只读工具、证据引用、Reviewer 与有限重规划 | [代码](https://github.com/wkaixuan677-arch/open-source-research-agent) · [架构](https://github.com/wkaixuan677-arch/open-source-research-agent/blob/main/docs/ARCHITECTURE.md) · [v0.3.0](https://github.com/wkaixuan677-arch/open-source-research-agent/releases/tag/v0.3.0) |
 
 三个公开仓库都是从零整理的 clean-room 实现：默认演示不需要 API Key，不包含公司代码、内部任务、私有轨迹或账号数据。它们用于公开验证工程机制，不等同于原始实验的公开复现包。
 
