@@ -6,7 +6,7 @@
 [![Eval CI](https://github.com/wkaixuan677-arch/agent-eval-lab/actions/workflows/ci.yml/badge.svg)](https://github.com/wkaixuan677-arch/agent-eval-lab/actions/workflows/ci.yml)
 [![Research CI](https://github.com/wkaixuan677-arch/open-source-research-agent/actions/workflows/ci.yml/badge.svg)](https://github.com/wkaixuan677-arch/open-source-research-agent/actions/workflows/ci.yml)
 
-郑州轻工业大学软件工程专业本科生，主要关注能够进行**任务规划、工具调用、进度验证、失败恢复和经验学习**的 LLM Agent。
+主要关注能够进行**任务规划、工具调用、进度验证、失败恢复和经验学习**的 LLM Agent。
 
 我重点研究一个实际问题：
 
