@@ -2,6 +2,10 @@
 
 **LLM Agent 开发 · Browser Agent 可靠性与评测**
 
+[![Runtime CI](https://github.com/wkaixuan677-arch/browser-agent-runtime-lite/actions/workflows/ci.yml/badge.svg)](https://github.com/wkaixuan677-arch/browser-agent-runtime-lite/actions/workflows/ci.yml)
+[![Eval CI](https://github.com/wkaixuan677-arch/agent-eval-lab/actions/workflows/ci.yml/badge.svg)](https://github.com/wkaixuan677-arch/agent-eval-lab/actions/workflows/ci.yml)
+[![Research CI](https://github.com/wkaixuan677-arch/open-source-research-agent/actions/workflows/ci.yml/badge.svg)](https://github.com/wkaixuan677-arch/open-source-research-agent/actions/workflows/ci.yml)
+
 郑州轻工业大学软件工程专业本科生，主要关注能够进行**任务规划、工具调用、进度验证、失败恢复和经验学习**的 LLM Agent。
 
 我重点研究一个实际问题：
@@ -41,7 +45,7 @@
 
 | 实验 | 范围 | 结果 |
 | --- | --- | --- |
-| 系统级 A/B（3 轮汇总） | 36 条确定性任务 × 3 轮配对，共 **216 次执行** | 成功 **81/108 → 106/108**，即 **75.00% → 98.15%**（+23.15 pp）；总 Token **减少 30.48%** |
+| 系统级 A/B（3 轮汇总） | 36 条确定性任务 × 3 轮配对，共 **216 次执行** | 成功 **81/108 → 106/108**，即 **75.00% → 98.15%**（+23.15 pp）；三轮各自 Token 降幅的均值为 **30.48%** |
 | 系统级 A/B（首轮配对检验） | 同一实验的首轮 36 对任务 | **8** 个 fail→pass、**0** 个 pass→fail；exact McNemar **p = 0.0078**；任务级 Bootstrap 95% CI 为 **+11.11～+36.11 pp** |
 | Memory 未见任务实验 | 30 条未见任务 × 3 轮配对，共 **180 次执行** | 成功率 **98.89% → 97.78%**，**p = 1.0**；步数减少 **4.92%**，Token 减少 **3.28%**；发现 2 次负迁移 |
 | Multi-Agent 单目标 Hard 首轮 | 12 条配对任务，共 24 个条件级结果 | Single Agent **12/12**，Multi-Agent **10/12**；出现 2 个 `empty_final_answer` 回归 |
@@ -53,9 +57,9 @@ Memory 实验没有证明成功率得到显著提升。它的主要工程价值�
 ## 🚧 当前进展（截至 2026-08-19）
 
 - 完整 **12 条单目标 Hard** 首轮已经完成：Single Agent 12/12，Multi-Agent 10/12；两个失败项修复后定向回归 2/2 通过；
-- 已发布 **[browser-agent-runtime-lite](https://github.com/wkaixuan677-arch/browser-agent-runtime-lite)**，提供确定性本地演示、证据门控、有限恢复、测试和 CI；
-- 已发布 **[agent-eval-lab](https://github.com/wkaixuan677-arch/agent-eval-lab)**，提供轨迹完整性检查、失败归因、配对 A/B 对比与 McNemar 检验；
-- 已发布 **[open-source-research-agent](https://github.com/wkaixuan677-arch/open-source-research-agent)**，展示任务规划、工具调用、证据引用、审查与有界重规划；
+- **Runtime v0.3**：把 Task Contract、不可变 Policy 上下文、Promoted Memory 注入、目标证据验证、有界恢复与脱敏轨迹连成一个可运行闭环；
+- **Eval Lab v0.3**：支持 JSON / JSONL 命令行评测、Manifest 与 Schema 校验、多标签失败归因、严格配对、McNemar 和任务聚类 Bootstrap；
+- **Research Agent v0.3**：在离线演示之外增加可选的 GitHub 公共仓库只读工具，并对域名、方法、超时、取消、响应大小和响应结构设限；
 - 正在把评测从本地确定性页面扩展到可重复的真实网页任务；
 - 正在准备独立人工复核，用于校准自动 Judge。
 
@@ -76,9 +80,11 @@ Memory 实验没有证明成功率得到显著提升。它的主要工程价值�
 
 | 项目 | 能验证的核心能力 | 入口 |
 | --- | --- | --- |
-| **Browser Agent Runtime Lite** | Task Contract、Plan–Act–Verify–Recover、Memory 门控、跨域安全边界 | [代码](https://github.com/wkaixuan677-arch/browser-agent-runtime-lite) · [架构](https://github.com/wkaixuan677-arch/browser-agent-runtime-lite/blob/main/docs/ARCHITECTURE.md) · [Release](https://github.com/wkaixuan677-arch/browser-agent-runtime-lite/releases) |
-| **Agent Eval Lab** | 轨迹完整性、结构化证据绑定、严格配对 A/B、失败归因 | [代码](https://github.com/wkaixuan677-arch/agent-eval-lab) · [架构](https://github.com/wkaixuan677-arch/agent-eval-lab/blob/main/docs/ARCHITECTURE.md) · [Release](https://github.com/wkaixuan677-arch/agent-eval-lab/releases) |
-| **Open Source Research Agent** | 显式计划、只读工具、证据引用、Reviewer 与有限重规划 | [代码](https://github.com/wkaixuan677-arch/open-source-research-agent) · [架构](https://github.com/wkaixuan677-arch/open-source-research-agent/blob/main/docs/ARCHITECTURE.md) · [Release](https://github.com/wkaixuan677-arch/open-source-research-agent/releases) |
+| **Browser Agent Runtime Lite** | Task Contract、Plan–Act–Verify–Recover、Memory 门控、跨域安全边界 | [代码](https://github.com/wkaixuan677-arch/browser-agent-runtime-lite) · [架构](https://github.com/wkaixuan677-arch/browser-agent-runtime-lite/blob/main/docs/ARCHITECTURE.md) · [v0.3.0](https://github.com/wkaixuan677-arch/browser-agent-runtime-lite/releases/tag/v0.3.0) |
+| **Agent Eval Lab** | 轨迹完整性、结构化证据绑定、严格配对 A/B、失败归因 | [代码](https://github.com/wkaixuan677-arch/agent-eval-lab) · [架构](https://github.com/wkaixuan677-arch/agent-eval-lab/blob/main/docs/ARCHITECTURE.md) · [v0.3.0](https://github.com/wkaixuan677-arch/agent-eval-lab/releases/tag/v0.3.0) |
+| **Open Source Research Agent** | 显式计划、只读工具、证据引用、Reviewer 与有限重规划 | [代码](https://github.com/wkaixuan677-arch/open-source-research-agent) · [架构](https://github.com/wkaixuan677-arch/open-source-research-agent/blob/main/docs/ARCHITECTURE.md) · [v0.3.0](https://github.com/wkaixuan677-arch/open-source-research-agent/releases/tag/v0.3.0) |
+
+三个公开仓库都是从零整理的 clean-room 实现：默认演示不需要 API Key，不包含公司代码、内部任务、私有轨迹或账号数据。它们用于公开验证工程机制，不等同于原始实验的公开复现包。
 
 ## 📫 联系方式
 
