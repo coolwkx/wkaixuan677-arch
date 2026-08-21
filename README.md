@@ -50,13 +50,15 @@
 | Memory 未见任务实验 | 30 条未见任务 × 3 轮配对，共 **180 次执行** | 成功率 **98.89% → 97.78%**，**p = 1.0**；步数减少 **4.92%**，Token 减少 **3.28%**；发现 2 次负迁移 |
 | Multi-Agent 单目标 Hard 首轮 | 12 条配对任务，共 24 个条件级结果 | Single Agent **12/12**，Multi-Agent **10/12**；出现 2 个 `empty_final_answer` 回归 |
 | Multi-Agent 定向修复回归 | 对首轮失败的 `hard-02`、`hard-08` 复跑 | 修复后 Multi-Agent **2/2** 通过；这是定向验证，不替代完整 A/B 重跑 |
+| Multi-Agent 完整 Hard 复跑 | `sensenova-6.8-flash-lite`，12 条配对任务，共 24 个条件级结果 | Single **12/12**，Multi **12/12**；完整性校验通过、Provider 基础设施失败 0；Multi Token 为 Single 的约 **2.55 倍** |
 | Multi-Agent 复合多步任务 | 6 条配对任务 | Single Agent **2/6 → Multi-Agent 6/6**；4 个 fail→pass、0 个 pass→fail |
 
 Memory 实验没有证明成功率得到显著提升。它的主要工程价值是暴露经验负迁移，并推动更严格的检索、晋升和终止门控。
 
-## 🚧 当前进展（截至 2026-08-19）
+## 🚧 当前进展（截至 2026-08-21）
 
 - 完整 **12 条单目标 Hard** 首轮已经完成：Single Agent 12/12，Multi-Agent 10/12；两个失败项修复后定向回归 2/2 通过；
+- 后续完整复跑中 Single 与 Multi 均为 12/12，但 Multi 平均步骤为 5.75（Single 3.08），Token 为 858,477（Single 336,659）；因此当前方向是按任务难度动态启用 Multi-Agent，而不是默认全量启用；
 - **Runtime v0.3**：把 Task Contract、不可变 Policy 上下文、Promoted Memory 注入、目标证据验证、有界恢复与脱敏轨迹连成一个可运行闭环；
 - **Eval Lab v0.3**：支持 JSON / JSONL 命令行评测、Manifest 与 Schema 校验、多标签失败归因、严格配对、McNemar 和任务聚类 Bootstrap；
 - **Research Agent v0.3**：在离线演示之外增加可选的 GitHub 公共仓库只读工具，并对域名、方法、超时、取消、响应大小和响应结构设限；
