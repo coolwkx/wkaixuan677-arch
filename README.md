@@ -2,11 +2,13 @@
 
 **LLM Agent 开发 · Browser Agent 可靠性与评测**
 
-[![Runtime CI](https://github.com/wkaixuan677-arch/browser-agent-runtime-lite/actions/workflows/ci.yml/badge.svg)](https://github.com/wkaixuan677-arch/browser-agent-runtime-lite/actions/workflows/ci.yml)
-[![Eval CI](https://github.com/wkaixuan677-arch/agent-eval-lab/actions/workflows/ci.yml/badge.svg)](https://github.com/wkaixuan677-arch/agent-eval-lab/actions/workflows/ci.yml)
-[![Research CI](https://github.com/wkaixuan677-arch/open-source-research-agent/actions/workflows/ci.yml/badge.svg)](https://github.com/wkaixuan677-arch/open-source-research-agent/actions/workflows/ci.yml)
+[![Runtime CI](https://github.com/coolwkx/browser-agent-runtime-lite/actions/workflows/ci.yml/badge.svg)](https://github.com/coolwkx/browser-agent-runtime-lite/actions/workflows/ci.yml)
+[![Eval CI](https://github.com/coolwkx/agent-eval-lab/actions/workflows/ci.yml/badge.svg)](https://github.com/coolwkx/agent-eval-lab/actions/workflows/ci.yml)
+[![Research CI](https://github.com/coolwkx/open-source-research-agent/actions/workflows/ci.yml/badge.svg)](https://github.com/coolwkx/open-source-research-agent/actions/workflows/ci.yml)
 
 主要关注能够进行**任务规划、工具调用、进度验证、失败恢复和经验学习**的 LLM Agent。
+
+**三分钟入口：** [看 Runtime 如何可靠执行](https://github.com/coolwkx/browser-agent-runtime-lite) · [看 Eval Lab 如何验证结果](https://github.com/coolwkx/agent-eval-lab) · [看 Research Agent 如何落地场景](https://github.com/coolwkx/open-source-research-agent)
 
 我重点研究一个实际问题：
 
@@ -37,7 +39,7 @@
 - **经验记忆（Memory）**：实现候选、验证、晋升、降权、过期和隔离等生命周期门控。
 - **Agent 评测（Evaluation）**：确定性任务、配对 A/B、失败类型分析、轨迹回放、McNemar 检验和 Bootstrap 置信区间。
 
-> 已公开 clean-room 参考实现：**[browser-agent-runtime-lite](https://github.com/wkaixuan677-arch/browser-agent-runtime-lite)**。仓库不包含公司代码、内部数据、凭据或私有轨迹。
+> 已公开 clean-room 参考实现：**[browser-agent-runtime-lite](https://github.com/coolwkx/browser-agent-runtime-lite)**。仓库不包含公司代码、内部数据、凭据或私有轨迹。
 
 ## 📊 已验证结果
 
@@ -55,7 +57,7 @@
 
 Memory 实验没有证明成功率得到显著提升。它的主要工程价值是暴露经验负迁移，并推动更严格的检索、晋升和终止门控。
 
-## 🚧 当前进展（截至 2026-08-21）
+## 🚧 当前进展（截至 2026-08-25）
 
 - 完整 **12 条单目标 Hard** 首轮已经完成：Single Agent 12/12，Multi-Agent 10/12；两个失败项修复后定向回归 2/2 通过；
 - 后续完整复跑中 Single 与 Multi 均为 12/12，但 Multi 平均步骤为 5.75（Single 3.08），Token 为 858,477（Single 336,659）；因此当前方向是按任务难度动态启用 Multi-Agent，而不是默认全量启用；
@@ -82,16 +84,16 @@ Memory 实验没有证明成功率得到显著提升。它的主要工程价值�
 
 | 项目 | 能验证的核心能力 | 入口 |
 | --- | --- | --- |
-| **Browser Agent Runtime Lite** | Task Contract、Plan–Act–Verify–Recover、Memory 门控、跨域安全边界 | [代码](https://github.com/wkaixuan677-arch/browser-agent-runtime-lite) · [架构](https://github.com/wkaixuan677-arch/browser-agent-runtime-lite/blob/main/docs/ARCHITECTURE.md) · [v0.3.0](https://github.com/wkaixuan677-arch/browser-agent-runtime-lite/releases/tag/v0.3.0) |
-| **Agent Eval Lab** | 轨迹完整性、结构化证据绑定、严格配对 A/B、失败归因 | [代码](https://github.com/wkaixuan677-arch/agent-eval-lab) · [架构](https://github.com/wkaixuan677-arch/agent-eval-lab/blob/main/docs/ARCHITECTURE.md) · [v0.3.0](https://github.com/wkaixuan677-arch/agent-eval-lab/releases/tag/v0.3.0) |
-| **Open Source Research Agent** | 显式计划、只读工具、证据引用、Reviewer 与有限重规划 | [代码](https://github.com/wkaixuan677-arch/open-source-research-agent) · [架构](https://github.com/wkaixuan677-arch/open-source-research-agent/blob/main/docs/ARCHITECTURE.md) · [v0.3.0](https://github.com/wkaixuan677-arch/open-source-research-agent/releases/tag/v0.3.0) |
+| **Browser Agent Runtime Lite** | Task Contract、Plan–Act–Verify–Recover、Memory 门控、跨域安全边界 | [代码](https://github.com/coolwkx/browser-agent-runtime-lite) · [架构](https://github.com/coolwkx/browser-agent-runtime-lite/blob/main/docs/ARCHITECTURE.md) · [案例](https://github.com/coolwkx/browser-agent-runtime-lite/blob/main/docs/CASE_STUDIES.md) · [v0.3.0](https://github.com/coolwkx/browser-agent-runtime-lite/releases/tag/v0.3.0) |
+| **Agent Eval Lab** | 轨迹完整性、结构化证据绑定、严格配对 A/B、失败归因 | [代码](https://github.com/coolwkx/agent-eval-lab) · [实验卡](https://github.com/coolwkx/agent-eval-lab/blob/main/docs/HARD_SUITE_EXPERIMENT_CARD.md) · [架构](https://github.com/coolwkx/agent-eval-lab/blob/main/docs/ARCHITECTURE.md) · [v0.3.0](https://github.com/coolwkx/agent-eval-lab/releases/tag/v0.3.0) |
+| **Open Source Research Agent** | 显式计划、只读工具、证据引用、Reviewer 与有限重规划 | [代码](https://github.com/coolwkx/open-source-research-agent) · [架构](https://github.com/coolwkx/open-source-research-agent/blob/main/docs/ARCHITECTURE.md) · [v0.3.0](https://github.com/coolwkx/open-source-research-agent/releases/tag/v0.3.0) |
 
 三个公开仓库都是从零整理的 clean-room 实现：默认演示不需要 API Key，不包含公司代码、内部任务、私有轨迹或账号数据。它们用于公开验证工程机制，不等同于原始实验的公开复现包。
 
 ## 📫 联系方式
 
 - 邮箱：[coolwkx@163.com](mailto:coolwkx@163.com)
-- GitHub：[@wkaixuan677-arch](https://github.com/wkaixuan677-arch)
+- GitHub：[@coolwkx](https://github.com/coolwkx)
 
 ---
 
