@@ -16,7 +16,7 @@
 
 ## 🔭 当前项目
 
-### AgentV4：证据驱动的 Browser Agent Runtime 与评测系统
+### Agent：证据驱动的 Browser Agent Runtime 与评测系统
 
 这是一个独立完成的工程原型。项目来源于 AI 研究实习期间观察到的 Browser Agent 评测问题，包括：过早终止、动作循环、目标漂移、最终回答为空、上下文冗余和经验负迁移。
 
