@@ -16,6 +16,30 @@
 | **[Open Source Research Agent](https://github.com/coolwkx/open-source-research-agent)** · TypeScript / Node.js | 开源项目调研 Agent：显式计划、受限只读工具、证据引用审查与有限重规划。公开版默认使用确定性策略，可选读取 GitHub 公共仓库元数据。 | [架构](https://github.com/coolwkx/open-source-research-agent/blob/main/docs/ARCHITECTURE.md) · [运行说明](https://github.com/coolwkx/open-source-research-agent#readme) · [CI](https://github.com/coolwkx/open-source-research-agent/actions) |
 | **[Tongpin Workbench（同频工作台）](https://github.com/coolwkx/tongpin-workbench)** · Electron / JavaScript | Windows 多 Agent 协作工作台，支持任务分工、群聊接力、文件差异与命令审批、Token 计量。 | [功能与源码](https://github.com/coolwkx/tongpin-workbench) |
 
+## 界面与演示
+
+| Agent Eval Studio · 多轮沙箱与实时业务态 | Agent Eval Studio · 5 站因果定位与双层归因 |
+| :---: | :---: |
+| ![Agent Eval Studio 多轮沙箱](https://raw.githubusercontent.com/coolwkx/agent-eval-studio/main/docs/screenshots/01-workbench-chat.png) | ![Agent Eval Studio 因果透视](https://raw.githubusercontent.com/coolwkx/agent-eval-studio/main/docs/screenshots/02-causal-xray.png) |
+
+| Agent Eval Studio · 同句跨版本回归对比 | Agent Eval Studio · 批量统计与版本横评 |
+| :---: | :---: |
+| ![Agent Eval Studio 同句对比](https://raw.githubusercontent.com/coolwkx/agent-eval-studio/main/docs/screenshots/03-before-after-diff.png) | ![Agent Eval Studio 批量横评](https://raw.githubusercontent.com/coolwkx/agent-eval-studio/main/docs/screenshots/04-batch-eval-diff.png) |
+
+<details>
+<summary>更多演示：Browser Runtime · Eval Lab · Research Agent · PII 脱敏时间轴</summary>
+<br/>
+
+| Browser Agent Runtime Lite | Agent Eval Lab |
+| :---: | :---: |
+| ![Browser Agent Runtime Lite 演示](https://raw.githubusercontent.com/coolwkx/browser-agent-runtime-lite/main/docs/demo.gif) | ![Agent Eval Lab 演示](https://raw.githubusercontent.com/coolwkx/agent-eval-lab/main/docs/demo.gif) |
+
+| Open Source Research Agent | Agent Eval Studio · 调用记录与 PII 自动脱敏 |
+| :---: | :---: |
+| ![Open Source Research Agent 演示](https://raw.githubusercontent.com/coolwkx/open-source-research-agent/main/docs/demo.gif) | ![Agent Eval Studio PII 脱敏](https://raw.githubusercontent.com/coolwkx/agent-eval-studio/main/docs/screenshots/05-pii-masking-trace.png) |
+
+</details>
+
 ## 工程主线
 
 ```mermaid
